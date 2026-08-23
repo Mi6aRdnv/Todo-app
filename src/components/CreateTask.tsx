@@ -1,6 +1,8 @@
 import { useState, useRef } from "react";
 import type { TaskData, SetTasks } from "../App";
 
+import checkIcon from "../assets/images/icon-check.svg";
+
 export default function CreateTask({
 	tasks,
 	setTasks,
@@ -44,9 +46,7 @@ export default function CreateTask({
 				}
 				onClick={toggleTaskStatus}
 			>
-				{taskStatus === "completed" && (
-					<img src="/src/assets/images/icon-check.svg" alt="Check" />
-				)}
+				{taskStatus === "completed" && <img src={checkIcon} alt="Check" />}
 			</button>
 			<input
 				ref={inputTextRef}

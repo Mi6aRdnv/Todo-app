@@ -1,5 +1,8 @@
 import type { Status, TaskData, SetTasks } from "../App";
 
+import crossIcon from "../assets/images/icon-cross.svg";
+import checkIcon from "../assets/images/icon-check.svg";
+
 export default function Task({
 	text,
 	status,
@@ -63,9 +66,7 @@ export default function Task({
 				}
 				onClick={toggleTaskStatus}
 			>
-				{status === "completed" && (
-					<img src="/src/assets/images/icon-check.svg" alt="Check" />
-				)}
+				{status === "completed" && <img src={checkIcon} alt="Check" />}
 			</button>
 			<p
 				className={
@@ -77,7 +78,7 @@ export default function Task({
 				{text}
 			</p>
 			<button onClick={deleteTask} type="button" className="delete-task-button">
-				<img src="/src/assets/images/icon-cross.svg" alt="Delete task" />
+				<img src={crossIcon} alt="Delete task" />
 			</button>
 		</li>
 	);

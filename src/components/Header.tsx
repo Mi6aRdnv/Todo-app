@@ -1,5 +1,8 @@
 import { useState } from "react";
 
+import sunIcon from "../assets/images/icon-sun.svg";
+import moonIcon from "../assets/images/icon-moon.svg";
+
 export default function Header() {
 	const [theme, setTheme] = useState<"night" | "day">("night");
 	document.documentElement.setAttribute("data-theme", theme);
@@ -12,11 +15,7 @@ export default function Header() {
 			<h1 className="title">TODO</h1>
 			<button className="theme-toggle" onClick={toggleTheme}>
 				<img
-					src={
-						theme === "night"
-							? "src\\assets\\images\\icon-sun.svg"
-							: "src\\assets\\images\\icon-moon.svg"
-					}
+					src={theme === "night" ? sunIcon : moonIcon}
 					className={`theme-icon ${theme === "night" ? "night" : "day"}`}
 					alt="Toggle theme"
 				/>
