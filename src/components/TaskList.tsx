@@ -1,15 +1,20 @@
-import Task from "./Task";
-import type { TaskData, SetTasks } from "../App";
 import { useState } from "react";
+
+import type { TaskData } from "../types/task";
+import type { FilterMode } from "../types/filter";
+
+import Task from "./Task";
+
+import { saveTasks } from "../utils/storage";
 
 export default function TaskList({
 	tasks,
 	setTasks,
-	filterTaskBy,
+	filterMode,
 }: {
 	tasks: TaskData[];
-	setTasks: SetTasks;
-	filterTaskBy: string;
+	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
+	filterMode: FilterMode;
 }) {
 	const taskQuantity = tasks.reduce<number>(
 		(acc, task) => (task.status === "active" ? acc + 1 : acc),
@@ -19,9 +24,9 @@ export default function TaskList({
 	const [draggedIndex, setDraggedIndex] = useState<null | number>(null);
 
 	let filteredTasks;
-	if (filterTaskBy !== "all") {
+	if (filterMode !== "all") {
 		filteredTasks =
-			filterTaskBy === "active"
+			filterMode === "active"
 				? tasks.filter((task) => task.status === "active")
 				: tasks.filter((task) => task.status === "completed");
 	} else {
@@ -43,7 +48,8 @@ export default function TaskList({
 
 	function clearCompletedTask() {
 		const newTasks = tasks.filter((task) => task.status !== "completed");
-		localStorage.setItem("tasks", JSON.stringify(newTasks));
+
+		saveTasks(newTasks);
 		setTasks(newTasks);
 	}
 

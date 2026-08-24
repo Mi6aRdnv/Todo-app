@@ -1,5 +1,8 @@
 import { useState, useRef } from "react";
-import type { TaskData, SetTasks } from "../App";
+
+import type { TaskData } from "../types/task";
+
+import { saveTasks } from "../utils/storage";
 
 import checkIcon from "../assets/images/icon-check.svg";
 
@@ -8,7 +11,7 @@ export default function CreateTask({
 	setTasks,
 }: {
 	tasks: TaskData[];
-	setTasks: SetTasks;
+	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
 }) {
 	const [taskStatus, setTaskStatus] = useState<"active" | "completed">(
 		"active",
@@ -31,7 +34,7 @@ export default function CreateTask({
 		];
 		inputTextRef.current.value = "";
 
-		localStorage.setItem("tasks", JSON.stringify(newTasks));
+		saveTasks(newTasks);
 		setTasks(newTasks);
 	}
 

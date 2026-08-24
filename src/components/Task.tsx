@@ -1,4 +1,6 @@
-import type { Status, TaskData, SetTasks } from "../App";
+import type { Status, TaskData } from "../types/task";
+
+import { saveTasks, loadTasks } from "../utils/storage";
 
 import crossIcon from "../assets/images/icon-cross.svg";
 import checkIcon from "../assets/images/icon-check.svg";
@@ -14,18 +16,18 @@ export default function Task({
 	text: string;
 	status: Status;
 	taskIndex: number;
-	setTasks: SetTasks;
+	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
 	draggedIndex: null | number;
 	setDraggedIndex: React.Dispatch<React.SetStateAction<null | number>>;
 }) {
 	function updateTasks(newTasks: TaskData[]) {
-		localStorage.setItem("tasks", JSON.stringify(newTasks));
+		saveTasks(newTasks);
 		setTasks(newTasks);
 	}
 
 	function toggleTaskStatus() {
-		const newStatus = status === "active" ? "completed" : "active";
-		const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+		const newStatus: Status = status === "active" ? "completed" : "active";
+		const tasks = loadTasks();
 		const newTasks = tasks.map((task: TaskData, index: number) =>
 			index === taskIndex ? { ...task, status: newStatus } : task,
 		);
@@ -33,7 +35,7 @@ export default function Task({
 		updateTasks(newTasks);
 	}
 	function deleteTask() {
-		const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+		const tasks = loadTasks();
 		const newTasks = tasks.filter(
 			(_task: TaskData, index: number) => index !== taskIndex,
 		);
@@ -43,7 +45,7 @@ export default function Task({
 	function handleDrop(targetIndex: number) {
 		if (draggedIndex === null) return;
 
-		const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+		const tasks = loadTasks();
 		const newTasks = [...tasks];
 		const [draggedTask] = newTasks.splice(draggedIndex, 1);
 		newTasks.splice(targetIndex, 0, draggedTask);

@@ -1,35 +1,26 @@
+import { useState } from "react";
+
+import type { TaskData } from "./types/task";
+import type { FilterMode } from "./types/filter";
+
 import "./App.css";
 import Header from "./components/Header";
 import CreateTask from "./components/CreateTask";
 import TaskList from "./components/TaskList";
 import TaskFilter from "./components/TaskFilter";
-import { useState } from "react";
 
-export type Status = "active" | "completed";
-export type TaskData = {
-	text: string;
-	status: Status;
-};
-export type SetTasks = React.Dispatch<React.SetStateAction<TaskData[]>>;
+import { loadTasks } from "./utils/storage";
 
 function App() {
-	if (localStorage.getItem("tasks") === null) {
-		localStorage.setItem("tasks", JSON.stringify([]));
-	}
+	const [tasks, setTasks] = useState<TaskData[]>(loadTasks());
+	const [filterMode, setFilterMode] = useState<FilterMode>("all");
 
-	const [tasks, setTasks] = useState<TaskData[]>(
-		JSON.parse(localStorage.getItem("tasks") as string),
-	);
-	const [filterTaskBy, setFilterTaskBy] = useState<string>("all");
 	return (
 		<div className="container">
 			<Header />
 			<CreateTask tasks={tasks} setTasks={setTasks} />
-			<TaskList tasks={tasks} setTasks={setTasks} filterTaskBy={filterTaskBy} />
-			<TaskFilter
-				filterTaskBy={filterTaskBy}
-				setFilterTaskBy={setFilterTaskBy}
-			/>
+			<TaskList tasks={tasks} setTasks={setTasks} filterMode={filterMode} />
+			<TaskFilter filterMode={filterMode} setFilterMode={setFilterMode} />
 			<p className="drag-instructions">Drag and drop to reorder list</p>
 		</div>
 	);

@@ -1,33 +1,33 @@
+import type { FilterMode } from "../types/filter";
+
 export default function TaskFilter({
-	filterTaskBy,
-	setFilterTaskBy,
+	filterMode,
+	setFilterMode,
 }: {
-	filterTaskBy: string;
-	setFilterTaskBy: React.Dispatch<React.SetStateAction<string>>;
+	filterMode: FilterMode;
+	setFilterMode: React.Dispatch<React.SetStateAction<FilterMode>>;
 }) {
 	return (
 		<div className="task-filter box">
 			<button
-				onClick={() => setFilterTaskBy("all")}
+				onClick={() => setFilterMode("all")}
 				type="button"
-				className={filterTaskBy === "all" ? "filter filter--chosen" : "filter"}
+				className={filterMode === "all" ? "filter filter--chosen" : "filter"}
 			>
 				All
 			</button>
 			<button
-				onClick={() => setFilterTaskBy("active")}
+				onClick={() => setFilterMode("active")}
 				type="button"
-				className={
-					filterTaskBy === "active" ? "filter filter--chosen" : "filter"
-				}
+				className={filterMode === "active" ? "filter filter--chosen" : "filter"}
 			>
 				Active
 			</button>
 			<button
-				onClick={() => setFilterTaskBy("completed")}
+				onClick={() => setFilterMode("completed")}
 				type="button"
 				className={
-					filterTaskBy === "completed" ? "filter filter--chosen" : "filter"
+					filterMode === "completed" ? "filter filter--chosen" : "filter"
 				}
 			>
 				Completed
