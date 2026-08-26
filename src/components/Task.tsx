@@ -1,6 +1,6 @@
-import type { Status, TaskData } from "../types/task";
+import { useTodoStore } from "../store/useTodoStore";
 
-import { saveTasks, loadTasks } from "../utils/storage";
+import type { Status, TaskData } from "../types/task";
 
 import crossIcon from "../assets/images/icon-cross.svg";
 import checkIcon from "../assets/images/icon-check.svg";
@@ -9,25 +9,20 @@ export default function Task({
 	text,
 	status,
 	taskIndex,
-	setTasks,
 	draggedIndex,
 	setDraggedIndex,
 }: {
 	text: string;
 	status: Status;
 	taskIndex: number;
-	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
 	draggedIndex: null | number;
 	setDraggedIndex: React.Dispatch<React.SetStateAction<null | number>>;
 }) {
-	function updateTasks(newTasks: TaskData[]) {
-		saveTasks(newTasks);
-		setTasks(newTasks);
-	}
+	const tasks = useTodoStore((state) => state.tasks);
+	const updateTasks = useTodoStore((state) => state.updateTasks);
 
 	function toggleTaskStatus() {
 		const newStatus: Status = status === "active" ? "completed" : "active";
-		const tasks = loadTasks();
 		const newTasks = tasks.map((task: TaskData, index: number) =>
 			index === taskIndex ? { ...task, status: newStatus } : task,
 		);
@@ -35,7 +30,6 @@ export default function Task({
 		updateTasks(newTasks);
 	}
 	function deleteTask() {
-		const tasks = loadTasks();
 		const newTasks = tasks.filter(
 			(_task: TaskData, index: number) => index !== taskIndex,
 		);
@@ -45,7 +39,6 @@ export default function Task({
 	function handleDrop(targetIndex: number) {
 		if (draggedIndex === null) return;
 
-		const tasks = loadTasks();
 		const newTasks = [...tasks];
 		const [draggedTask] = newTasks.splice(draggedIndex, 1);
 		newTasks.splice(targetIndex, 0, draggedTask);

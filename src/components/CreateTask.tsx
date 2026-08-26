@@ -1,18 +1,11 @@
 import { useState, useRef } from "react";
 
-import type { TaskData } from "../types/task";
-
-import { saveTasks } from "../utils/storage";
-
 import checkIcon from "../assets/images/icon-check.svg";
+import { useTodoStore } from "../store/useTodoStore";
 
-export default function CreateTask({
-	tasks,
-	setTasks,
-}: {
-	tasks: TaskData[];
-	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
-}) {
+export default function CreateTask() {
+	const tasks = useTodoStore((state) => state.tasks);
+	const updateTasks = useTodoStore((state) => state.updateTasks);
 	const [taskStatus, setTaskStatus] = useState<"active" | "completed">(
 		"active",
 	);
@@ -22,7 +15,7 @@ export default function CreateTask({
 		setTaskStatus(taskStatus === "active" ? "completed" : "active");
 	}
 
-	function addTask(event: React.SubmitEvent<HTMLFormElement>) {
+	function useAddTask(event: React.SubmitEvent<HTMLFormElement>) {
 		event.preventDefault();
 		if (inputTextRef.current === null || inputTextRef.current.value === "") {
 			return;
@@ -34,12 +27,11 @@ export default function CreateTask({
 		];
 		inputTextRef.current.value = "";
 
-		saveTasks(newTasks);
-		setTasks(newTasks);
+		updateTasks(newTasks);
 	}
 
 	return (
-		<form className="create-task-form box" onSubmit={addTask}>
+		<form className="create-task-form box" onSubmit={useAddTask}>
 			<button
 				type="button"
 				className={

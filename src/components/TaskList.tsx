@@ -1,21 +1,12 @@
 import { useState } from "react";
-
-import type { TaskData } from "../types/task";
-import type { FilterMode } from "../types/filter";
+import { useTodoStore } from "../store/useTodoStore";
+import { useFilterModeStore } from "../store/useFilterModeStore";
 
 import Task from "./Task";
 
-import { saveTasks } from "../utils/storage";
-
-export default function TaskList({
-	tasks,
-	setTasks,
-	filterMode,
-}: {
-	tasks: TaskData[];
-	setTasks: React.Dispatch<React.SetStateAction<TaskData[]>>;
-	filterMode: FilterMode;
-}) {
+export default function TaskList() {
+	const tasks = useTodoStore((state) => state.tasks);
+	const filterMode = useFilterModeStore((state) => state.filterMode);
 	const taskQuantity = tasks.reduce<number>(
 		(acc, task) => (task.status === "active" ? acc + 1 : acc),
 		0,
@@ -39,19 +30,11 @@ export default function TaskList({
 				status={task.status}
 				key={tasks.indexOf(task)}
 				taskIndex={tasks.indexOf(task)}
-				setTasks={setTasks}
 				draggedIndex={draggedIndex}
 				setDraggedIndex={setDraggedIndex}
 			/>
 		);
 	});
-
-	function clearCompletedTask() {
-		const newTasks = tasks.filter((task) => task.status !== "completed");
-
-		saveTasks(newTasks);
-		setTasks(newTasks);
-	}
 
 	return (
 		<>
@@ -61,7 +44,7 @@ export default function TaskList({
 				<li className="box task-list-footer">
 					<p className="task-count">{taskQuantity} items left</p>
 					<button
-						onClick={clearCompletedTask}
+						onClick={useTodoStore((state) => state.clearCompletedTask)}
 						type="button"
 						className="clear-completed-button"
 					>

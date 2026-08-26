@@ -1,12 +1,9 @@
-import type { FilterMode } from "../types/filter";
+import { useFilterModeStore } from "../store/useFilterModeStore";
 
-export default function TaskFilter({
-	filterMode,
-	setFilterMode,
-}: {
-	filterMode: FilterMode;
-	setFilterMode: React.Dispatch<React.SetStateAction<FilterMode>>;
-}) {
+export default function TaskFilter() {
+	const filterMode = useFilterModeStore((state) => state.filterMode);
+	const setFilterMode = useFilterModeStore((state) => state.setFilterMode);
+
 	return (
 		<div className="task-filter box">
 			<button
